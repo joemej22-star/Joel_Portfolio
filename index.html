@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joel Javate, developer portfolio</title>
+<meta name="claude:search" content="Developer portfolio of Joel Emil Javate, a computer science student and founder of Alistair, a point-of-sale system for small Philippine stores. It shows product screenshots, a step-by-step trace of one sale through the system, skills, education and contact details.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout: wide editorial column; a printed receipt sits beside the hero; dark "counter" band for the sale trace */
+:root{--paper:#f3f5f8;--card:#fff;--ink:#0e1726;--mute:#566275;--line:#d5dce6;--blue:#1d55d6;--mint:#0f8a5f;--band:#0e1726;--bandink:#e8eefb;--bandmute:#9fb0cc;--bandline:#27344d;
+--disp:"Bricolage Grotesque",system-ui,sans-serif;--body:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0b111d;--card:#131c2c;--ink:#e8eefb;--mute:#9aa9c2;--line:#25324a;--blue:#6f9cff;--mint:#4cc79a;--band:#05090f;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#0b111d;--card:#131c2c;--ink:#e8eefb;--mute:#9aa9c2;--line:#25324a;--blue:#6f9cff;--mint:#4cc79a;--band:#05090f;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.6 var(--body)}
+h1,h2,h3{font-family:var(--disp);line-height:1.05;margin:0;text-wrap:balance;letter-spacing:-.02em}
+h2{font-size:clamp(2rem,4.5vw,3rem);font-weight:800}
+h3{font-size:1.3rem;font-weight:600}
+a{color:var(--blue);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:22px}
+section{padding:76px 0}
+img{max-width:100%;display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{display:grid;grid-template-columns:1fr 1.05fr;gap:30px;align-items:center;padding:72px 0 40px}
+.hero h1{font-size:clamp(3rem,7vw,5.6rem);font-weight:800;line-height:.95}
+.hero h1 span{color:var(--blue)}
+.lead{font-size:1.2rem;max-width:54ch;color:var(--mute);margin:26px 0 30px}
+.lead strong{color:var(--ink);font-weight:600}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{font:600 .95rem var(--body);padding:12px 20px;border-radius:6px;border:1.5px solid var(--ink);color:var(--ink);text-decoration:none;background:transparent;cursor:pointer}
+.btn.main{background:var(--blue);border-color:var(--blue);color:#fff}
+.receipt{background:var(--card);font:400 .8rem/1.9 var(--mono);padding:26px 22px 34px;transform:rotate(2deg);filter:drop-shadow(0 14px 24px rgba(10,20,40,.16));
+ -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100%}
+.receipt p{margin:0;text-align:center}.receipt hr{border:0;border-top:1.5px dashed var(--line);margin:10px 0}
+.receipt dl{margin:0;display:grid;grid-template-columns:auto 1fr;column-gap:12px}.receipt dt{color:var(--mute)}.receipt dd{margin:0;text-align:right}
+.stage{position:relative;height:460px;cursor:grab;touch-action:pan-y;background:radial-gradient(closest-side,color-mix(in srgb,var(--blue) 22%,transparent),transparent)}
+.stage:active{cursor:grabbing}.stage canvas{display:block}
+.stage .fallback{position:absolute;inset:0;margin:auto;border-radius:10px;border:1px solid var(--line)}.stage.live .fallback{display:none}
+.hint{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);font:400 .75rem var(--mono);color:var(--mute);white-space:nowrap}
+.stats{display:flex;gap:30px;flex-wrap:wrap;margin-top:34px}.stats div{font:400 .8rem var(--mono);color:var(--mute)}.stats b{display:block;font:800 1.7rem var(--disp);color:var(--ink)}
+@media(max-width:860px){.hero{grid-template-columns:1fr;padding-top:36px}.stage{height:340px}}
+</style>
+<style>
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:62px}
+.brand{font:800 1.15rem var(--disp);color:var(--ink);text-decoration:none;white-space:nowrap}.brand i{font-style:normal;color:var(--blue)}
+.links{display:flex;gap:4px;align-items:center}
+.links a{font:500 .9rem var(--body);color:var(--mute);text-decoration:none;padding:7px 12px;border-radius:6px}
+.links a:hover,.links a[aria-current="true"]{color:var(--ink);background:color-mix(in srgb,var(--blue) 14%,transparent)}
+.tool{font:500 .85rem var(--mono);background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:7px 11px;cursor:pointer}
+#menu{display:none}
+[id]{scroll-margin-top:70px}
+@media(max-width:860px){#menu{display:block}.links{display:none;position:absolute;left:0;right:0;top:62px;flex-direction:column;align-items:stretch;background:var(--paper);border-bottom:1px solid var(--line);padding:8px 22px 14px}.links.open{display:flex}}
+</style>
+<div class="top"><div class="wrap">
+  <a class="brand" href="#home">Joel Javate<i>.</i></a>
+  <nav class="links" id="links"><a href="#home">Home</a><a href="#about">About</a><a href="#alistair">Alistair</a><a href="#sale">Architecture</a><a href="#repos">Projects</a><a href="#work">Work</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+  <div style="display:flex;gap:8px"><button class="tool" id="theme">Theme</button><button class="tool" id="menu" aria-expanded="false" aria-controls="links">Menu</button></div>
+</div></div>
+<header class="wrap" id="home">
+  <div class="hero">
+    <div>
+      <h1>Joel Emil<br>Javate<span>.</span></h1>
+      <p class="lead">I build <strong>full-stack web and desktop software</strong>. I'm a computer science student at the University of Santo Tomas and the founder of <strong>Alistair</strong>, a retail operating system for small Philippine stores.</p>
+      <div class="cta"><a class="btn main" href="#alistair">See what I built</a><a class="btn" href="https://github.com/joemej22-star">GitHub</a></div>
+      <div class="stats"><div><b>7</b>product screens</div><div><b>Web + Windows</b>one platform</div><div><b>2026</b>DTI registered</div></div>
+    </div>
+    <div class="stage" id="stage" tabindex="0" role="img" aria-label="Rotatable 3D model of a point-of-sale terminal running Alistair. Drag or use arrow keys to rotate.">
+      <img class="fallback" src="img/terminal.jpg" alt="">
+      <span class="hint">Drag to rotate</span>
+    </div>
+  </div>
+</header>
+
+<style>
+.about{border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1.2fr;gap:44px}
+.about p{margin:0 0 14px;color:var(--mute);max-width:62ch}
+@media(max-width:800px){.about{grid-template-columns:1fr;gap:18px}}
+</style>
+<section id="about" class="wrap about">
+  <h2>Product first, then everything under it</h2>
+  <div><p>I like owning a feature the whole way down: the screen a cashier touches, the API that checks the request, the data it changes and the cloud it runs on.</p>
+  <p>Alistair is where that comes together. The projects further down are the pieces I build around it: apps, backend work and infrastructure practice.</p></div>
+</section>
+
+<style>
+.head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:34px}
+.head p{margin:0;color:var(--mute);max-width:56ch}
+.viewer{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:12px}
+.tabs button{flex:none;font:500 .85rem var(--mono);background:transparent;color:var(--mute);border:1px solid var(--line);border-radius:5px;padding:8px 13px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.viewer img{width:100%;border-radius:6px;border:1px solid var(--line);background:#fff;aspect-ratio:1185/742;object-fit:contain}
+.viewer figcaption{padding:12px 4px 4px;color:var(--mute)}
+figure{margin:0}
+.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;margin-top:44px}
+.feats div{border-top:2px solid var(--ink);padding-top:14px}.feats p{margin:8px 0 0;color:var(--mute)}
+@media(max-width:800px){.head,.feats{grid-template-columns:1fr;gap:18px}}
+</style>
+<section id="alistair" class="wrap">
+  <div class="head">
+    <h2>Alistair</h2>
+    <p>Many small stores still run on a notebook. Alistair puts checkout, stock, sales records and customer credit in one system, and owners switch on only the modules they pay for.</p>
+  </div>
+  <figure class="viewer">
+    <div class="tabs" role="tablist" aria-label="Product screens">
+      <button role="tab" aria-selected="true" data-s="terminal">POS terminal</button><button role="tab" aria-selected="false" data-s="checkout">Checkout</button><button role="tab" aria-selected="false" data-s="inventory">Inventory</button><button role="tab" aria-selected="false" data-s="ledger">Sales ledger</button><button role="tab" aria-selected="false" data-s="analytics">Analytics</button><button role="tab" aria-selected="false" data-s="cells">Alistair Cells</button><button role="tab" aria-selected="false" data-s="modules">Modules</button>
+    </div>
+    <img id="shot" src="img/terminal.jpg" alt="Alistair POS terminal screen">
+    <figcaption id="cap">Register status, today's sales, collections and cash drawer, reconciled on one screen.</figcaption>
+  </figure>
+  <div class="feats">
+    <div><h3>Money that reconciles</h3><p>Sales, customer debt and the physical drawer are tracked as separate flows, so paying off a debt is never counted as a new sale.</p></div>
+    <div><h3>Pay per module</h3><p>Configurable access tiers, feature entitlements and usage limits let each workspace take only what it needs.</p></div>
+    <div><h3>Search by meaning</h3><p>Text embeddings and vector retrieval find records even when the words don't match exactly.</p></div>
+  </div>
+</section>
+
+<style>
+.band{background:var(--band);color:var(--bandink)}
+.band h2{margin-bottom:12px}.band>div>p{color:var(--bandmute);max-width:60ch;margin:0 0 34px}
+.trace{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:start}
+.steps{list-style:none;margin:0;padding:0}
+.steps button{display:block;width:100%;text-align:left;background:transparent;border:0;border-left:3px solid var(--bandline);color:var(--bandmute);padding:13px 18px;cursor:pointer;font:400 .95rem/1.5 var(--body)}
+.steps button b{display:block;color:var(--bandink);font:600 1.05rem var(--disp)}
+.steps button[aria-pressed="true"]{border-left-color:#4cc79a;background:#ffffff0f;color:var(--bandink)}
+.stack{display:flex;flex-direction:column;gap:8px}
+.layer{border:1px solid var(--bandline);border-radius:8px;padding:14px 18px;font:400 .82rem/1.6 var(--mono);color:var(--bandmute);transition:border-color .2s,background .2s}
+.layer b{display:block;color:var(--bandink);font:600 1rem var(--disp)}
+.layer.on{border-color:#4cc79a;background:#4cc79a1f}
+#stack3d{height:300px;cursor:grab;touch-action:pan-y}#stack3d:empty{display:none}
+.run{margin-top:18px;background:#4cc79a;border-color:#4cc79a;color:#06120d}
+@media(max-width:800px){.trace{grid-template-columns:1fr}}
+</style>
+<section id="sale" class="band">
+  <div class="wrap">
+    <h2>Trace one sale</h2>
+    <p>Pick a step to see which parts of the system do the work. Drag the stack to turn it.</p>
+    <div class="trace">
+      <div>
+        <ol class="steps">
+          <li><button aria-pressed="true" data-l="ui"><b>1. The cashier rings it up</b>An item is searched or scanned and added to the cart on the web or desktop app.</button></li>
+          <li><button aria-pressed="false" data-l="api"><b>2. The request is checked</b>The API verifies the session token, the user's role and the request rate, and validates the input.</button></li>
+          <li><button aria-pressed="false" data-l="api data"><b>3. The sale is recorded</b>The transaction is saved against the right account and inventory is updated.</button></li>
+          <li><button aria-pressed="false" data-l="api data"><b>4. The action is logged</b>An audit entry keeps who did what, and when.</button></li>
+          <li><button aria-pressed="false" data-l="ui data"><b>5. The owner sees it</b>The ledger and analytics show the new totals.</button></li>
+        </ol>
+        <button class="btn run" id="run">Play the sale</button>
+      </div>
+      <div><div id="stack3d" tabindex="0" role="img" aria-label="Rotatable 3D stack of the four system layers"></div>
+      <div class="stack">
+        <div class="layer on" data-n="ui"><b>Interface</b>React · Vite · Tailwind CSS · Electron</div>
+        <div class="layer" data-n="api"><b>API</b>Node.js · Express · JWT · bcrypt · role-based access · rate limiting</div>
+        <div class="layer" data-n="data"><b>Data</b>MongoDB · Mongoose · Redis</div>
+        <div class="layer" data-n="cloud"><b>Infrastructure</b>AWS (ECS Fargate, S3, CloudFront, CloudWatch) · Terraform · Docker · GitHub Actions</div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.intro{max-width:62ch;color:var(--mute);margin:14px 0 30px}
+.index{display:grid;grid-template-columns:repeat(2,1fr);gap:26px;margin-bottom:20px}
+.index div{border-top:2px solid var(--ink);padding-top:12px;display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.index b{font:600 1.05rem var(--disp);margin-bottom:6px}
+.index a{font:400 .85rem/2 var(--mono);text-decoration:none;overflow-wrap:anywhere}.index a:hover{text-decoration:underline}
+.group{margin:64px 0 6px;font:800 1.6rem var(--disp)}
+.proj{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;padding:44px 0;border-bottom:1px solid var(--line)}
+.proj:nth-of-type(even) .art{order:2}
+.art{height:340px;border-radius:14px;border:1px solid var(--line);background:radial-gradient(circle at 50% 45%,color-mix(in srgb,var(--c) 26%,var(--card)),var(--card) 72%);position:relative;overflow:hidden}
+.art canvas{width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}
+.art span{position:absolute;right:12px;bottom:8px;font:400 .72rem var(--mono);color:var(--mute);pointer-events:none}
+.proj h3{font-size:clamp(1.6rem,3.4vw,2.3rem);font-weight:800;overflow-wrap:anywhere}
+.proj .tag{color:var(--ink);font-weight:600;margin:10px 0 6px}
+.proj p{color:var(--mute);margin:8px 0;max-width:56ch}
+.proj ul{margin:14px 0;padding-left:18px}.proj li{margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}.chips i{font:400 .76rem var(--mono);font-style:normal;border:1px solid var(--line);border-radius:4px;padding:4px 9px}
+.proj .btn{display:inline-block;margin-top:18px}
+.deep{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px;margin:22px 0 10px}
+.deep h4{font:600 1.15rem var(--disp);margin:0 0 14px}
+.flow{display:flex;gap:6px;overflow-x:auto;padding-bottom:10px}
+.flow button{flex:none;font:500 .8rem var(--mono);background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:5px;padding:10px 12px;cursor:pointer}
+.flow button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.flowtext{min-height:3.4em;color:var(--mute);margin:10px 0 24px;max-width:70ch}
+table{width:100%;max-width:640px;border-collapse:collapse;font:400 .8rem var(--mono)}td{padding:8px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+@media(max-width:820px){.proj,.index{grid-template-columns:1fr;gap:22px}.proj:nth-of-type(even) .art{order:0}.art{height:270px}.deep{padding:18px}}
+</style>
+<section id="repos" class="wrap">
+  <h2>Projects</h2>
+  <p class="intro">My public repositories, open to read. Pick one, or scroll through. Each model can be dragged around.</p>
+  <div class="index" id="index"></div>
+  <div id="projects"></div>
+</section>
+
+<style>
+.work{border-top:1px solid var(--line);display:grid;grid-template-columns:260px 1fr;gap:30px;padding:30px 0}
+.work small{display:block;color:var(--mute);font:400 .82rem var(--mono);margin-top:6px}
+.work ul{margin:0;padding-left:18px;max-width:68ch}.work li{margin-bottom:8px}
+@media(max-width:760px){.work{grid-template-columns:1fr;gap:12px}}
+</style>
+<section class="wrap" id="work">
+  <h2 style="margin-bottom:30px">Engineering work</h2>
+  <div class="work"><div><h3>Full-stack application development</h3><small>Independent project, 2026 to present</small></div>
+    <ul><li>Designed modular business apps with React, Vite and Tailwind CSS on Node.js/Express APIs and MongoDB data models.</li><li>Built account and workspace administration, operational records, inventory workflows, reporting, document handling and third-party integrations.</li><li>Set up a Windows desktop delivery workflow with Electron.</li></ul></div>
+  <div class="work"><div><h3>Backend security and intelligent data</h3><small>Independent project, 2026 to present</small></div>
+    <ul><li>Developed authentication with JWT, bcrypt, time-limited verification, role and permission checks, and session revocation.</li><li>Added audit logging, request validation, rate limiting and request-rate monitoring with review workflows.</li><li>Built semantic search with text embeddings, vector retrieval and context-management APIs.</li></ul></div>
+  <div class="work"><div><h3>Cloud infrastructure and delivery</h3><small>Self-directed, 2026</small></div>
+    <ul><li>Designed AWS infrastructure in Terraform: VPC and subnets, ECS Fargate, load balancing, S3, CloudFront, IAM, encryption, secrets and CloudWatch.</li><li>Organized Docker builds, automated checks and deployments with GitHub Actions, with documented release verification.</li></ul></div>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:1.3fr 1fr;gap:56px}
+.sk{display:grid;grid-template-columns:130px 1fr;gap:6px 18px;border-top:1px solid var(--line);padding:13px 0;margin:0}
+.sk dt{font-weight:600}.sk dd{margin:0;font:400 .88rem/1.8 var(--mono);color:var(--mute)}
+.edu{border-left:3px solid var(--blue);padding:0 0 0 18px;margin:0 0 20px}.edu span{display:block;color:var(--mute);font:400 .82rem var(--mono)}
+@media(max-width:800px){.two{grid-template-columns:1fr}.sk{grid-template-columns:1fr}}
+</style>
+<section id="skills" class="wrap">
+  <div class="two">
+    <div><h2 style="margin-bottom:26px">Skills</h2>
+      <dl class="sk"><dt>Languages</dt><dd>JavaScript, HTML5, CSS3, HCL</dd></dl>
+      <dl class="sk"><dt>Frontend</dt><dd>React, Vite, Tailwind CSS, Electron</dd></dl>
+      <dl class="sk"><dt>Backend</dt><dd>Node.js, Express, REST APIs, MongoDB, Mongoose, Redis</dd></dl>
+      <dl class="sk"><dt>Security</dt><dd>JWT, bcrypt, access control, sessions, audit logs, rate limiting</dd></dl>
+      <dl class="sk"><dt>Cloud</dt><dd>AWS, Terraform, Docker, GitHub Actions</dd></dl>
+      <dl class="sk"><dt>Search</dt><dd>Embeddings, semantic search, vector retrieval, data modeling</dd></dl>
+    </div>
+    <div><h2 style="margin-bottom:26px">Education</h2>
+      <p class="edu"><strong>University of Santo Tomas</strong><br>BS Computer Science, College of Information and Computing Sciences<span>2026 to present</span></p>
+      <p class="edu"><strong>Golden Faith Academy</strong><br>Senior High School<span>2024 to 2026</span></p>
+      <p class="edu"><strong>Manuel I. Santos Integrated School</strong><br>Junior High School<span>2020 to 2024</span></p>
+    </div>
+  </div>
+</section>
+
+<style>
+.contact{border-top:2px solid var(--ink);padding-bottom:90px}footer .contact{padding-top:60px}
+.contact h2{max-width:18ch;margin-bottom:22px}
+.mail{font:500 clamp(1.05rem,3.4vw,1.8rem) var(--mono);overflow-wrap:anywhere;margin:0 0 20px}
+</style>
+<footer id="contact" class="wrap">
+  <section class="contact">
+    <h2>Have a store, a team or a problem worth building for?</h2>
+    <p class="mail"><a href="mailto:alistairjoel947@gmail.com">alistairjoel947@gmail.com</a></p>
+    <div class="cta"><button class="btn main" id="copy">Copy email</button><a class="btn" href="https://github.com/joemej22-star">github.com/joemej22-star</a></div>
+  </section>
+</footer>
+
+<script src="tex.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="scene.js"></script>
+<script src="projects.js"></script>
+<script>
+const R=document.documentElement;
+try{const t=localStorage.getItem('theme');if(t)R.dataset.theme=t}catch(e){}
+document.getElementById('theme').addEventListener('click',()=>{const dark=R.dataset.theme?R.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;R.dataset.theme=dark?'light':'dark';try{localStorage.setItem('theme',R.dataset.theme)}catch(e){}});
+const menu=document.getElementById('menu'),links=document.getElementById('links');
+menu.addEventListener('click',()=>menu.setAttribute('aria-expanded',links.classList.toggle('open')));
+const navs=[...links.querySelectorAll('a')];
+navs.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();links.classList.remove('open');menu.setAttribute('aria-expanded',false);document.querySelector(a.getAttribute('href')).scrollIntoView()}));
+function spy(){let cur=navs[0];navs.forEach(a=>{if(document.querySelector(a.getAttribute('href')).getBoundingClientRect().top<160)cur=a});navs.forEach(a=>a.setAttribute('aria-current',a===cur))}
+addEventListener('scroll',spy,{passive:true});spy();
+const caps={terminal:"Register status, today's sales, collections and cash drawer, reconciled on one screen.",checkout:"Barcode and SKU search, product grid and a live cart.",inventory:"Product catalog with stock status, low-stock flags, import and export.",ledger:"Every transaction with cashier, payment method and status.",analytics:"Revenue, average sale, sales trend and payment mix.",cells:"A spreadsheet workspace with formulas, built into the system.",modules:"Choose modules one by one, each with its own monthly price."};
+const tabs=[...document.querySelectorAll('[role=tab]')],shot=document.getElementById('shot'),cap=document.getElementById('cap');
+tabs.forEach(t=>t.addEventListener('click',()=>{tabs.forEach(x=>x.setAttribute('aria-selected',x===t));shot.src='img/'+t.dataset.s+'.jpg';shot.alt='Alistair '+t.textContent+' screen';cap.textContent=caps[t.dataset.s]}));
+const steps=[...document.querySelectorAll('.steps button')],layers=[...document.querySelectorAll('.layer')];let timer;
+function pick(b){steps.forEach(x=>x.setAttribute('aria-pressed',x===b));const on=b.dataset.l.split(' ');layers.forEach(l=>l.classList.toggle('on',on.includes(l.dataset.n)));window.lightLayers&&window.lightLayers(on)}
+steps.forEach(b=>b.addEventListener('click',()=>{clearInterval(timer);pick(b)}));
+document.getElementById('run').addEventListener('click',()=>{clearInterval(timer);let i=0;pick(steps[0]);timer=setInterval(()=>{if(++i>=steps.length)return clearInterval(timer);pick(steps[i])},1600)});
+const c=document.getElementById('copy');c.addEventListener('click',()=>{navigator.clipboard.writeText('alistairjoel947@gmail.com').then(()=>c.textContent='Copied').catch(()=>c.textContent='Select the address to copy')});
+</script>
+</body>
+</html>
