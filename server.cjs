@@ -22,16 +22,13 @@ app.get("/tex.js", (req, res) => {
   res.sendFile(path.join(__dirname, "tex.js"));
 });
 
-app.use(
-  "/img",
-  express.static(path.join(__dirname, "img"), {
-    index: false,
-    dotfiles: "deny"
-  })
-);
+app.use("/img", express.static(path.join(__dirname, "img"), {
+  dotfiles: "deny",
+  index: false
+}));
 
 app.get("/healthz", (req, res) => {
-  res.status(200).json({
+  res.json({
     status: "ok",
     uptime: process.uptime()
   });
@@ -42,5 +39,5 @@ app.use((req, res) => {
 });
 
 app.listen(PORT, "0.0.0.0", () => {
-  console.log(`Joel Portfolio running on port ${PORT}`);
+  console.log(`Joel Portfolio running at http://localhost:${PORT}`);
 });
